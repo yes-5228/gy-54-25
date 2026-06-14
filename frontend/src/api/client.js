@@ -41,4 +41,15 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify(payload),
     }),
+  listMajors: () => request("/admin/majors"),
+  listClasses: (major) => request(`/admin/classes${major ? `?major=${encodeURIComponent(major)}` : ""}`),
+  listCourses: () => request("/admin/courses"),
+  getAdminOverview: (filters) => {
+    const params = new URLSearchParams();
+    if (filters?.major) params.set("major", filters.major);
+    if (filters?.className) params.set("className", filters.className);
+    if (filters?.courseCode) params.set("courseCode", filters.courseCode);
+    const qs = params.toString();
+    return request(`/admin/overview${qs ? `?${qs}` : ""}`);
+  },
 };

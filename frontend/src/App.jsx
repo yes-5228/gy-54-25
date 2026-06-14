@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AdminPage from "./pages/AdminPage";
 import AppShell from "./components/AppShell";
 import AppealsPage from "./pages/AppealsPage";
 import StudentPage from "./pages/StudentPage";
@@ -12,6 +13,7 @@ export default function App() {
       {activeTab === "teacher" && <TeacherPage />}
       {activeTab === "student" && <StudentPage />}
       {activeTab === "appeals" && <AppealsPage />}
+      {activeTab === "admin" && <AdminPage />}
     </AppShell>
   );
 }
